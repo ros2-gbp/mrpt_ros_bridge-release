@@ -26,6 +26,7 @@ Since version v4.0.0 this package requires MRPT>=v3.0.0.
 | --- | --- | --- | --- | --- | --- |
 | `mrpt_libros_bridge` | [![Build Status](https://build.ros2.org/job/Hbin_uJ64__mrpt_libros_bridge__ubuntu_jammy_amd64__binary/badge/icon)](https://build.ros2.org/job/Hbin_uJ64__mrpt_libros_bridge__ubuntu_jammy_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Jbin_uN64__mrpt_libros_bridge__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Jbin_uN64__mrpt_libros_bridge__ubuntu_noble_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Kbin_uN64__mrpt_libros_bridge__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Kbin_uN64__mrpt_libros_bridge__ubuntu_noble_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Rbin_uR64__mrpt_libros_bridge__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Rbin_uR64__mrpt_libros_bridge__ubuntu_resolute_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Lbin_uR64__mrpt_libros_bridge__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Lbin_uR64__mrpt_libros_bridge__ubuntu_resolute_amd64__binary/) |
 | `rosbag2rawlog` | [![Build Status](https://build.ros2.org/job/Hbin_uJ64__rosbag2rawlog__ubuntu_jammy_amd64__binary/badge/icon)](https://build.ros2.org/job/Hbin_uJ64__rosbag2rawlog__ubuntu_jammy_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Jbin_uN64__rosbag2rawlog__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Jbin_uN64__rosbag2rawlog__ubuntu_noble_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Kbin_uN64__rosbag2rawlog__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Kbin_uN64__rosbag2rawlog__ubuntu_noble_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Rbin_uR64__rosbag2rawlog__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Rbin_uR64__rosbag2rawlog__ubuntu_resolute_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Lbin_uR64__rosbag2rawlog__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Lbin_uR64__rosbag2rawlog__ubuntu_resolute_amd64__binary/) |
+| `rawlog2rosbag` | [![Build Status](https://build.ros2.org/job/Hbin_uJ64__rawlog2rosbag__ubuntu_jammy_amd64__binary/badge/icon)](https://build.ros2.org/job/Hbin_uJ64__rawlog2rosbag__ubuntu_jammy_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Jbin_uN64__rawlog2rosbag__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Jbin_uN64__rawlog2rosbag__ubuntu_noble_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Kbin_uN64__rawlog2rosbag__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Kbin_uN64__rawlog2rosbag__ubuntu_noble_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Rbin_uR64__rawlog2rosbag__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Rbin_uR64__rawlog2rosbag__ubuntu_resolute_amd64__binary/) | [![Build Status](https://build.ros2.org/job/Lbin_uR64__rawlog2rosbag__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Lbin_uR64__rawlog2rosbag__ubuntu_resolute_amd64__binary/) |
 
 
 ---
@@ -63,7 +64,7 @@ It simplifies integrating MRPT-based algorithms (e.g. SLAM, perception, mapping)
 Install from ROS build servers with:
 
 ```bash
-sudo apt install ros-${ROS_DISTRO}-rosbag2rawlog ros-${ROS_DISTRO}-rawlog2rosbag ros-${ROS_DISTRO}-mrpt-ros-bridge
+sudo apt install ros-${ROS_DISTRO}-rosbag2rawlog ros-${ROS_DISTRO}-rawlog2rosbag ros-${ROS_DISTRO}-mrpt-libros-bridge
 ```
 
 ## Building from sources
@@ -104,9 +105,17 @@ mrpt::poses::CPose3D mrpt_pose(1.0, 2.0, 0.0, 0.0, 0.0, 1.57);
 mrpt::ros2bridge::toROS(mrpt_pose, ros_pose);
 ```
 
+RGB-D and depth cameras (`mrpt/ros2bridge/rgbd.h`): `RgbdAssembler` pairs the depth, intensity
+(color or infrared) and `camera_info` topics of a camera into `mrpt::obs::CObservation3DRangeScan`
+observations. Raw or compressed images (`compressedDepth` PNG/RVL, JPEG/PNG), depth in `16UC1`
+(mm) or `32FC1` (m), so it works with Azure Kinect, ZED, RealSense, OAK-D, Orbbec... cameras,
+live or from bags. Used by `rosbag2rawlog` (`type: CObservation3DRangeScan`) and by MOLA.
+
 ### 2. Converting a ROS 2 bag to MRPT rawlog
 
 Refer to the [dataset conversions page](https://docs.mola-slam.org/latest/dataset-conversions.html) on the MOLA project website.
+For robots running inside a namespace, the config file may set `tf_topic` and `tf_static_topic`
+(default: `/tf`, `/tf_static`).
 
 ### 3. Converting an MRPT rawlog to a ROS 2 bag
 
@@ -124,14 +133,19 @@ written to `/lms_sick_left/scan` in frame `lms_sick_left`):
 | `CObservationGPS` | `<ns>/fix` (`sensor_msgs/NavSatFix`) |
 | `CObservationImage` | `<ns>/image_raw/compressed` + `<ns>/camera_info` (`--image-mode raw` for `<ns>/image_raw`) |
 | `CObservationStereoImages` | the same, under `<ns>/left` and `<ns>/right` |
+| `CObservation3DRangeScan` with a depth image | `<ns>/depth/image_raw` (16UC1, mm) + `<ns>/depth/camera_info`, and the intensity image as a `CObservationImage` under `<ns>/color` (`<ns>/ir` for infrared), in the `<frame>_depth_optical_frame` / `<frame>_color_optical_frame` frames (a single one if both cameras coincide) |
 | `CObservationPointCloud` | `<ns>/points` (`sensor_msgs/PointCloud2`) |
 | `CObservationOdometry` | `<ns>/odom` (`nav_msgs/Odometry`) + `/tf` (`odom` -> `base_link`) |
 | `CObservationRobotPose` | `<ns>/pose` (`geometry_msgs/PoseWithCovarianceStamped`) |
 | `CObservationComment` | `/rawlog_comment` (`std_msgs/String`) |
-| Other 3D sensors (`CObservation3DRangeScan`, `CObservationRotatingScan`,...) | `<ns>/points`, in the `base_link` frame |
+| Other 3D sensors (`CObservationRotatingScan`, 3D range scans without a depth image,...) | `<ns>/points`, in the `base_link` frame |
 
 In SensoryFrame-based rawlogs, the odometry actions are integrated into `/odom` + `/tf`.
 Externally stored JPEG/PNG images are copied into the bag byte by byte, without re-encoding them.
+RGB-D bags can be read back with `RgbdAssembler` (`rosbag2rawlog`, MOLA): depth is stored in
+millimeters, and intensity images as any other image (in-memory ones are lossy JPEG unless
+`--image-mode raw`); other layers (e.g. confidence) are not written. `camera_info` follows the actual
+image size if the rawlog declares another one.
 
 Main options (see `rawlog2rosbag --help`):
 

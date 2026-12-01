@@ -1,0 +1,119 @@
+ros-jazzy-rosbag2rawlog (4.3.0-1bookworm) bookworm; urgency=high
+
+  * Convert RGB-D cameras into CObservation3DRangeScan sensors, and report dropped RGB-D frames (#22 <https://github.com/MRPT/mrpt_ros_bridge/issues/22>)
+  * New tf_topic and tf_static_topic config keys (#22 <https://github.com/MRPT/mrpt_ros_bridge/issues/22>)
+  * Contributors: Jose Luis Blanco-Claraco
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Tue, 01 Dec 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (4.2.0-1bookworm) bookworm; urgency=high
+
+  * Drop the unused cv_bridge dependency (and with it, OpenCV)
+  * Contributors: Jose Luis Blanco-Claraco
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Mon, 23 Nov 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (4.1.0-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Sun, 01 Nov 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (4.0.1-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Fri, 23 Oct 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (4.0.0-1bookworm) bookworm; urgency=high
+
+  * Port to MRPT 3.x API (CMake target names, package.xml, yaml map access) and fix image/stereo conversion bugs found along the way
+  * Contributors: Jose Luis Blanco-Claraco
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Sat, 19 Sep 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.5.3-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Fri, 24 Apr 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.5.2-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Thu, 23 Apr 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.5.1-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Mon, 06 Apr 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.5.0-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Tue, 17 Feb 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.4.0-1bookworm) bookworm; urgency=high
+
+  * Merge pull request #3 <https://github.com/MRPT/mrpt_ros_bridge/issues/3> from MRPT/feat/refactor-rosbag2
+    Refactor to reuse common code in mola bridge and rosbag input
+  * rosbag2rawlog: Use Zstd for output rawlog
+  * "image_topic" as backwards compatible yaml entry
+  * Refactor to reuse common code in mola bridge and rosbag input
+  * Contributors: Jose Luis Blanco-Claraco
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Sat, 14 Feb 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.3.0-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Wed, 11 Feb 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.2.0-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Fri, 06 Feb 2026 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.1.1-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Fri, 26 Dec 2025 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.1.0-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Tue, 23 Dec 2025 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.0.2-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Sat, 08 Nov 2025 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.0.1-1bookworm) bookworm; urgency=high
+
+  * Fix package.xml so packages downstream install the required dependencies
+  * Contributors: Jose Luis Blanco-Claraco
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Fri, 07 Nov 2025 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (3.0.0-1bookworm) bookworm; urgency=high
+
+  * Release as independent repository. Moved out from the mrpt_navigation repository.
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Fri, 07 Nov 2025 00:00:00 -0000
+
+ros-jazzy-rosbag2rawlog (2.14.15-1bookworm) bookworm; urgency=high
+
+
+
+ -- "Markus Bader" <markus.bader@tuwien.ac.at>  Sat, 12 Oct 2024 00:00:00 -0000
+
+

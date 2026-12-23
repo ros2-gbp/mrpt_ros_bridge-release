@@ -2,13 +2,13 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>rosbag2rawlog</name>
-  <version>4.3.0</version>
+  <version>4.3.1</version>
   <description>CLI tool to transform between rosbags and rawlogs.</description>
 
   <maintainer email="markus.bader@tuwien.ac.at">Markus Bader</maintainer>
   <maintainer email="joseluisblancoc@gmail.com">Jose Luis Blanco-Claraco</maintainer>
 
-  <license>BSD</license>
+  <license>BSD-3-Clause</license>
   <url type="website">https://github.com/mrpt/mrpt_ros_bridge</url>
 
   <buildtool_depend>cmake</buildtool_depend>

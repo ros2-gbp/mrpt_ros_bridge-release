@@ -2,6 +2,11 @@
 Changelog for package rosbag2rawlog
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+4.3.1 (2026-12-23)
+------------------
+* package.xml: SPDX license string
+* Contributors: Jan Vermaete
+
 4.3.0 (2026-12-01)
 ------------------
 * Convert RGB-D cameras into CObservation3DRangeScan sensors, and report dropped RGB-D frames (`#22 <https://github.com/MRPT/mrpt_ros_bridge/issues/22>`_)

@@ -2,6 +2,9 @@
 Changelog for package rawlog2rosbag
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+4.4.0 (2026-12-29)
+------------------
+
 4.3.1 (2026-12-23)
 ------------------
 * package.xml: SPDX license string
